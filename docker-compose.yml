@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  app:
+    build:
+      context: .
+    image: sandbox-race-api:local
+    ports:
+      - "2001:2001"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./:/usr/src/app:cached
+      - /usr/src/app/node_modules
+    command: ["node", "./bin/www"]
+    restart: unless-stopped

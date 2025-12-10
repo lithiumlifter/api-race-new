@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FCM Token Test</title>
+</head>
+<body>
+  <h2>Firebase Cloud Messaging - Token Generator</h2>
+  <p id="token" style="word-wrap: break-word;"></p>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCMmBCz6_1Hi3AdwYC9MeiI5mDokWKr57g",
+      authDomain: "race-push-notif-dev.firebaseapp.com",
+      projectId: "race-push-notif-dev",
+      messagingSenderId: "353487390034",
+      appId: "1:353487390034:web:9a1c4b5693f0387050e68b"
+    };
+
+    const vapidKey = "BAeC925kqQNWzd-AksPjx9v53WjMUmPTpRra8gkGv9z37MILm-S4cF3MM_NJznxStgs2uUUGMhgNnaFus2eonig";
+
+    firebase.initializeApp(firebaseConfig);
+
+    const messaging = firebase.messaging();
+
+    // Minta permission dan ambil token
+    messaging
+      .getToken({ vapidKey })
+      .then((currentToken) => {
+        if (currentToken) {
+          document.getElementById("token").innerText = "Device Token:\n" + currentToken;
+          console.log("FCM Token:", currentToken);
+        } else {
+          console.warn("No token available. Request permission to generate one.");
+        }
+      })
+      .catch((err) => {
+        console.error("An error occurred while retrieving token. ", err);
+      });
+  </script>
+</body>
+</html>
